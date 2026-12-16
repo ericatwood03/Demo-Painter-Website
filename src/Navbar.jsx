@@ -10,7 +10,7 @@ function DropButton({isUp}) {
   }
 }
 
-function NavLink({children, linkFunction}){
+function NavLink({children, linkFunction, onClick}){
   
   const [hover, setHover] = useState(false);
   const toggleHover = () => setHover(!hover); 
@@ -21,17 +21,15 @@ function NavLink({children, linkFunction}){
     : undefined;
   
   return(
-    <a onClick={linkFunction} className={hoverClass} onPointerEnter={toggleHover} onPointerLeave={toggleHover}> {children} </a>
+    <a onClick={(e) => {
+      linkFunction?.(e);
+      onClick?.(e);
+    }} className={hoverClass} onPointerEnter={toggleHover} onPointerLeave={toggleHover}> {children} </a>
   );
-  //<a className={hoverClass} id='1' onMouseEnter={toggleHover} onMouseLeave={toggleHover}>Home</NavLink>
 }
 
 export default function Navbar({linkFunction}) {
   const [showDropdown, setShowDropDown] = useState(false);
-  // const linkClass = ({isActive}) => 
-  //   isActive 
-  //     ? 'text-white drop-shadow-sm drop-shadow-white'
-  //     : 'transition delay-100 duration-250 ease-in-out hover:scale-115 hover:text-black';
   const dropdownClass = 
     showDropdown
       ? 'max-h-100 transition-all transition-discrete duration-300 flex flex-col sm:flex-row gap-x-10 gap-y-4 sm:gap-y-0 justify-center'
@@ -49,12 +47,12 @@ export default function Navbar({linkFunction}) {
           <div className='flex flex-col py-6 sm:py-8 gap-y-1 sm:gap-y-8 sm:gap-x-12'>
             <div className='font-story text-3xl sm:text-5xl font-normal '> Painter's World </div>
             <div className={dropdownClass}>
-              <NavLink linkFunction={() => linkFunction("sec1")}>Home</NavLink>
-              <NavLink linkFunction={() => linkFunction("sec2")}>Services</NavLink>
-              <NavLink linkFunction={() => linkFunction("sec3")}>About</NavLink>
-              <NavLink linkFunction={() => linkFunction("sec4")}>Gallery</NavLink>
-              <NavLink linkFunction={() => linkFunction("sec5")}>Reviews</NavLink>
-              <NavLink linkFunction={() => linkFunction("sec6")}>Contact</NavLink>
+              <NavLink linkFunction={() => linkFunction("sec1")} onClick={handleClick}>Home</NavLink>
+              <NavLink linkFunction={() => linkFunction("sec2")} onClick={handleClick}>Services</NavLink>
+              <NavLink linkFunction={() => linkFunction("sec3")} onClick={handleClick}>About</NavLink>
+              <NavLink linkFunction={() => linkFunction("sec4")} onClick={handleClick}>Gallery</NavLink>
+              <NavLink linkFunction={() => linkFunction("sec5")} onClick={handleClick}>Reviews</NavLink>
+              <NavLink linkFunction={() => linkFunction("sec6")} onClick={handleClick}>Contact</NavLink>
             </div>
             <button onClick={handleClick} className='inline sm:hidden self-center transition transition-all'>
               <DropButton isUp={showDropdown} />
